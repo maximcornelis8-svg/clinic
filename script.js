@@ -7,54 +7,45 @@ tipsButton.addEventListener('click', () => {
     'Bring your bicycle, a lock and, if you have them, the parts you want fitted.';
 });
 
-
 // Calculate the estimated price.
 const service = document.querySelector('#service');
 const repairs = document.querySelector('#repairs');
 const total = document.querySelector('#total');
 
 function showEstimate() {
-  const count = Math.max(
-    0,
-    Math.floor(Number(repairs.value) || 0)
-  );
-
+  const count = Math.max(0, Math.floor(Number(repairs.value) || 0));
   const price = Number(service.value) + count * 5;
-
   total.textContent = 'EUR ' + price;
 }
 
 service.addEventListener('change', showEstimate);
+service.addEventListener('input', showEstimate);
 repairs.addEventListener('input', showEstimate);
-
+repairs.addEventListener('change', showEstimate);
 showEstimate();
 
-
-// Check the booking form.
+// Explain that this demonstration does not submit or book anything.
 const form = document.querySelector('#booking-form');
 const message = document.querySelector('#message');
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  const notice = 'Nothing was sent or booked: this page cannot take bookings yet.';
+  message.textContent = notice;
 
   const name = document.querySelector('#name').value.trim();
   const email = document.querySelector('#email').value.trim();
 
   if (name === '') {
-    message.textContent = 'Please enter your name.';
+    message.textContent = notice + ' Please enter your name.';
     return;
   }
-
   if (email === '') {
-    message.textContent = 'Please enter your email address.';
+    message.textContent = notice + ' Please enter your email address.';
     return;
   }
-
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    message.textContent = 'Please enter a valid email address.';
+    message.textContent = notice + ' Please enter a valid email address.';
     return;
   }
-
-  message.textContent =
-    'Nothing was sent and nothing was booked: this page cannot take bookings yet.';
 });
